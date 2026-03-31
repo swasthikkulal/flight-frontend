@@ -1,0 +1,210 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css');
+
+.dashboard-wrapper {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  font-family: 'Poppins', sans-serif;
+}
+
+.dashboard-content {
+  margin-left: 280px; /* Adjust based on your sidebar width */
+  padding: 2rem;
+  min-height: 100vh;
+}
+
+/* Header */
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 3rem;
+  background: white;
+  padding: 2rem 2.5rem;
+  border-radius: 24px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+}
+
+.dashboard-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #1a1a2e;
+  margin: 0;
+}
+
+.dashboard-subtitle {
+  color: #666;
+  font-size: 1.1rem;
+  margin: 0.5rem 0 0 0;
+  font-weight: 500;
+}
+
+.header-stats {
+  display: flex;
+  gap: 2rem;
+}
+
+.quick-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem;
+  background: linear-gradient(135deg, #b22222, #dc3545);
+  border-radius: 16px;
+  color: white;
+}
+
+.quick-stat i {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.quick-stat span {
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+/* Stats Grid */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.stat-card {
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  border: none;
+  height: 140px;
+  position: relative;
+}
+
+.stat-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 25px 60px rgba(0,0,0,0.15);
+}
+
+.stat-card.flights-card { border-top: 4px solid #b22222; }
+.stat-card.passengers-card { border-top: 4px solid #28a745; }
+.stat-card.airports-card { border-top: 4px solid #007bff; }
+.stat-card.routes-card { border-top: 4px solid #ffc107; }
+.stat-card.bookings-card { border-top: 4px solid #17a2b8; }
+.stat-card.revenue-card { border-top: 4px solid #6f42c1; }
+
+.stat-card .card-body {
+  padding: 1.5rem 2rem;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.stat-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  color: white;
+  margin-right: 1.5rem;
+  flex-shrink: 0;
+}
+
+.flights-card .stat-icon { background: linear-gradient(135deg, #b22222, #dc3545); }
+.passengers-card .stat-icon { background: linear-gradient(135deg, #28a745, #20c997); }
+.airports-card .stat-icon { background: linear-gradient(135deg, #007bff, #0056b3); }
+.routes-card .stat-icon { background: linear-gradient(135deg, #ffc107, #e0a800); }
+.bookings-card .stat-icon { background: linear-gradient(135deg, #17a2b8, #117a8b); }
+.revenue-card .stat-icon { background: linear-gradient(135deg, #6f42c1, #5a2d91); }
+
+.stat-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.stat-number {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #3737dc;
+  line-height: 1;
+  margin-bottom: 0.25rem;
+  animation: countUp 1.5s ease-out;
+}
+
+.stat-label {
+  font-size: 0.95rem;
+  color: #666;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 0.25rem;
+}
+
+.stat-change {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.stat-change.positive { color: #28a745; }
+.stat-change.neutral { color: #6c757d; }
+
+/* Alerts */
+.dashboard-alert {
+  border-radius: 16px;
+  border: none;
+  animation: alertSlide 0.4s ease-out;
+}
+
+@keyframes alertSlide {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes countUp {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .stats-grid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+}
+
+@media (max-width: 992px) {
+  .dashboard-content {
+    margin-left: 0;
+    padding: 1.5rem;
+  }
+  
+  .dashboard-header {
+    flex-direction: column;
+    gap: 1.5rem;
+    text-align: center;
+  }
+  
+  .header-stats {
+    order: -1;
+  }
+}
+
+@media (max-width: 768px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  
+  .stat-card {
+    height: 120px;
+  }
+  
+  .dashboard-title {
+    font-size: 2rem;
+  }
+}

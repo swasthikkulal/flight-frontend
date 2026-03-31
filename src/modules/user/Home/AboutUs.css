@@ -1,0 +1,47 @@
+.about-body {
+  min-height: 100vh;
+  background-color: #f8f9fa;
+  padding-bottom: 50px;
+}
+
+.about-title {
+  color: #1a2a6c;
+  font-weight: 800;
+  letter-spacing: -1px;
+  animation: fadeInDown 0.8s ease-out;
+}
+
+.about-subtitle {
+  font-size: 1.2rem;
+  color: #6c757d;
+  animation: fadeIn 1s ease-out 0.3s both;
+}
+
+.about-text-box {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border-left: 4px solid #b22222;
+}
+
+.about-text-box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+}
+
+.stats-container {
+  animation: fadeInUp 0.8s ease-out 0.5s both;
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
